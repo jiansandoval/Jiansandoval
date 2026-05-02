@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jian Sandoval — Operations Partner for Founders</title>
+<meta name="description" content="Executive assistant and operations partner for founders, coaches, and creators who are growing faster than their backend can keep up." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #f4f1ec;
+    color: #1a1a1a;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  ::selection { background: #5c6b5a; color: #f4f1ec; }
+  .display { font-family: 'Fraunces', serif; font-weight: 300; letter-spacing: -0.03em; line-height: 0.95; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 400; letter-spacing: 0.02em; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .hairline { height: 1px; background: rgba(26,26,26,0.1); width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  em.accent { font-family: 'Fraunces', serif; font-style: italic; color: #5c6b5a; font-weight: 300; }
+
+  .nav-link { font-size: 13px; transition: opacity 0.3s; }
+  .nav-link:hover { opacity: 0.5; }
+
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #1a1a1a; color: #f4f1ec;
+    padding: 16px 26px; border-radius: 100px;
+    font-weight: 500; font-size: 14px;
+    border: none; cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.3s;
+  }
+  .cta-btn:hover { transform: translateY(-2px); background: #5c6b5a; }
+
+  .ghost-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    padding: 16px 26px; border-radius: 100px;
+    font-weight: 400; font-size: 14px;
+    border: 1px solid rgba(26,26,26,0.25);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+  .ghost-btn:hover { border-color: #1a1a1a; background: rgba(26,26,26,0.03); }
+
+  .reveal { opacity: 0; transform: translateY(20px); animation: rise 1s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .marquee-wrap { overflow: hidden; }
+  .marquee { display: flex; gap: 80px; animation: scroll 40s linear infinite; white-space: nowrap; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .logo-marquee { display: flex; gap: 64px; animation: scroll 50s linear infinite; align-items: center; }
+  .logo-marquee img { height: 40px; width: auto; opacity: 0.6; filter: grayscale(1) contrast(0.8); transition: opacity 0.4s, filter 0.4s; max-width: 160px; object-fit: contain; }
+  .logo-marquee img:hover { opacity: 1; filter: grayscale(0) contrast(1); }
+
+  .service-row { transition: background 0.5s; }
+  .service-row:hover { background: rgba(92,107,90,0.06); }
+  .service-row:hover .service-arrow { transform: translate(4px,-4px); color: #5c6b5a; }
+  .service-arrow { transition: transform 0.4s, color 0.4s; opacity: 0.4; flex-shrink: 0; }
+
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #5c6b5a;
+    box-shadow: 0 0 0 0 rgba(92,107,90,0.5); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(92,107,90,0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(92,107,90,0); }
+    100% { box-shadow: 0 0 0 0 rgba(92,107,90,0); }
+  }
+
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    background: rgba(244,241,236,0.7);
+    border-bottom: 1px solid rgba(26,26,26,0.06);
+  }
+  nav.top .container { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; }
+  nav.top .logo-mark { display: flex; align-items: baseline; gap: 12px; }
+  nav.top .logo-mark .name { font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px; letter-spacing: -0.02em; }
+  nav.top .logo-mark .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.5; }
+  nav.top .links { display: flex; gap: 40px; align-items: center; }
+
+  .hero-img {
+    aspect-ratio: 3/4;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: contrast(1.02) saturate(0.95);
+  }
+
+  /* Section h sizing */
+  .section-h { font-size: clamp(40px, 5.5vw, 76px); }
+  .hero-h1 { font-size: clamp(52px, 7.5vw, 108px); }
+
+  /* FAQ */
+  .faq-item { border-top: 1px solid rgba(26,26,26,0.12); }
+  .faq-item:last-child { border-bottom: 1px solid rgba(26,26,26,0.12); }
+  .faq-btn {
+    width: 100%; padding: 32px 0;
+    background: transparent; border: none; color: #1a1a1a;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; text-align: left;
+    font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .faq-btn span:first-child { padding-right: 32px; }
+  .faq-toggle { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.5; transition: color 0.3s, opacity 0.3s; }
+  .faq-item.open .faq-toggle { opacity: 1; color: #5c6b5a; }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .faq-item.open .faq-answer { max-height: 280px; }
+  .faq-answer p {
+    font-size: 16px; line-height: 1.6; color: rgba(26,26,26,0.65);
+    padding-bottom: 32px; padding-right: 60px; max-width: 620px;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    nav.top .links { display: none; }
+    nav.top .container { padding: 16px 20px; }
+    .hero-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
+    .hero-img-wrap { display: none !important; }
+    .grid-2 { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .grid-3 { grid-template-columns: 1fr !important; }
+    .service-row { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+    .service-desc { max-width: 100% !important; }
+    .stats-row { flex-direction: column !important; gap: 32px !important; }
+    .footer-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .featured-quote-grid { grid-template-columns: 1fr !important; padding: 48px 32px !important; }
+    .problem-paragraphs { grid-template-columns: 1fr !important; }
+    section { padding: 100px 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav class="top">
+  <div class="container">
+    <a href="#top" class="logo-mark">
+      <span class="name">Jian Sandoval</span>
+      <span class="tag">— Operations Partner</span>
+    </a>
+    <div class="links">
+      <a href="#services" class="nav-link mono">Services</a>
+      <a href="#approach" class="nav-link mono">Approach</a>
+      <a href="#proof" class="nav-link mono">Proof</a>
+      <a href="#faq" class="nav-link mono">FAQ</a>
+      <a href="#contact" class="cta-btn" style="padding: 12px 22px; font-size: 13px;">
+        Book a call
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="top" style="padding-top: 160px; padding-bottom: 100px; position: relative;">
+  <div class="container">
+    <div class="reveal" style="display: flex; align-items: center; gap: 12px; margin-bottom: 40px;">
+      <div class="pulse-dot"></div>
+      <span class="mono" style="font-size: 12px; opacity: 0.7;">
+        AVAILABLE FOR Q3 ENGAGEMENTS · MNL <span id="time">—</span>
+      </span>
+    </div>
+
+    <div class="hero-grid" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: center;">
+      <div>
+        <h1 class="display hero-h1 reveal" style="margin-bottom: 40px; animation-delay: 0.1s;">
+          The operator<br>
+          founders hire<br>
+          <em class="accent">when the business</em><br>
+          outgrows them.
+        </h1>
+
+        <p class="reveal" style="font-size: 19px; line-height: 1.5; color: rgba(26,26,26,0.7); max-width: 540px; margin-bottom: 36px; animation-delay: 0.2s;">
+          I'm Jian — an executive assistant and operations partner for founders, coaches, and creators who are growing faster than their backend can keep up. You bring the vision. I keep the engine running.
+        </p>
+
+        <div class="reveal" style="display: flex; gap: 12px; flex-wrap: wrap; animation-delay: 0.3s;">
+          <a href="#contact" class="cta-btn">
+            Book a discovery call
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          </a>
+          <a href="#services" class="ghost-btn">See how I work</a>
+        </div>
+      </div>
+
+      <div class="hero-img-wrap reveal" style="animation-delay: 0.4s; position: relative;">
+        <img src="images/hero.jpg" alt="Jian Sandoval" class="hero-img" />
+        <div style="position: absolute; bottom: 24px; left: 24px; right: 24px; padding: 16px 20px; background: rgba(244,241,236,0.92); backdrop-filter: blur(8px); border-radius: 4px;">
+          <div class="mono" style="font-size: 10px; opacity: 0.5; letter-spacing: 0.15em; margin-bottom: 4px;">CURRENTLY</div>
+          <div style="font-size: 13px; line-height: 1.4;">
+            Embedded with <em class="accent">12 founders</em> across coaching, retreats, and creator-led businesses.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<section style="padding: 48px 0; border-top: 1px solid rgba(26,26,26,0.1); border-bottom: 1px solid rgba(26,26,26,0.1); background: rgba(26,26,26,0.015);">
+  <div class="container" style="margin-bottom: 32px;">
+    <span class="mono" style="font-size: 11px; opacity: 0.5; letter-spacing: 0.2em;">
+      TRUSTED BY FOUNDERS, COACHES &amp; OPERATORS ACROSS
+    </span>
+  </div>
+  <div class="marquee-wrap">
+    <div class="logo-marquee" id="logo-marquee"></div>
+  </div>
+</section>
+
+<!-- SERVICE TICKER -->
+<section style="padding: 28px 0; border-bottom: 1px solid rgba(26,26,26,0.1);">
+  <div class="marquee-wrap">
+    <div class="marquee mono" style="font-size: 13px; opacity: 0.5;" id="service-ticker"></div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section style="padding: 160px 0;">
+  <div class="container">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px;">
+      <div>
+        <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(01) — THE PROBLEM</span>
+      </div>
+      <div>
+        <h2 class="display section-h" style="margin-bottom: 56px;">
+          You didn't start the business<br>
+          to manage <em class="accent">the business.</em>
+        </h2>
+        <div class="problem-paragraphs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; font-size: 17px; line-height: 1.6; color: rgba(26,26,26,0.7);">
+          <p>But here you are. Inbox at four digits. Three platforms with half-finished workflows. A team that needs answers and a calendar that's quietly arguing with itself.</p>
+          <p>The work that grows the business is sitting in a tab somewhere — unopened — while you handle the tenth thing that should've been handled by someone else.</p>
+        </div>
+        <div class="stats-row" style="display: flex; gap: 80px; margin-top: 80px; padding-top: 40px; border-top: 1px solid rgba(26,26,26,0.1);">
+          <div>
+            <div class="display" style="font-size: 56px; color: #5c6b5a;">13</div>
+            <div class="mono" style="font-size: 11px; opacity: 0.6; margin-top: 8px; max-width: 200px;">FOUNDERS &amp; BRANDS SUPPORTED</div>
+          </div>
+          <div>
+            <div class="display" style="font-size: 56px; color: #5c6b5a;">6+</div>
+            <div class="mono" style="font-size: 11px; opacity: 0.6; margin-top: 8px; max-width: 200px;">INDUSTRIES — COACHING, RETREATS, ADVISORY, CREATOR</div>
+          </div>
+          <div>
+            <div class="display" style="font-size: 56px; color: #5c6b5a;">3</div>
+            <div class="mono" style="font-size: 11px; opacity: 0.6; margin-top: 8px; max-width: 200px;">CONTINENTS — US, UK, AU CLIENTS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hairline"></div>
+
+<!-- WHY ME -->
+<section id="approach" style="padding: 160px 0;">
+  <div class="container">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; margin-bottom: 100px;">
+      <div>
+        <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(02) — WHY ME</span>
+      </div>
+      <div>
+        <h2 class="display section-h">Not a task-doer.<br><em class="accent">A second brain.</em></h2>
+      </div>
+    </div>
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+      <div style="padding: 48px 40px; border-top: 1px solid rgba(26,26,26,0.1); border-right: 1px solid rgba(26,26,26,0.1);">
+        <div class="mono" style="font-size: 11px; opacity: 0.4; margin-bottom: 20px;">01</div>
+        <h3 class="display" style="font-size: 32px; margin-bottom: 16px; font-weight: 400;">Proactive, not reactive</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: rgba(26,26,26,0.65);">I see problems coming before they land on your desk. The best work I do, you never have to ask for.</p>
+      </div>
+      <div style="padding: 48px 40px; border-top: 1px solid rgba(26,26,26,0.1);">
+        <div class="mono" style="font-size: 11px; opacity: 0.4; margin-bottom: 20px;">02</div>
+        <h3 class="display" style="font-size: 32px; margin-bottom: 16px; font-weight: 400;">Resourceful by default</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: rgba(26,26,26,0.65);">If I don't know it, I figure it out. You shouldn't have to be the answer to every question in your business.</p>
+      </div>
+      <div style="padding: 48px 40px; border-top: 1px solid rgba(26,26,26,0.1); border-right: 1px solid rgba(26,26,26,0.1); border-bottom: 1px solid rgba(26,26,26,0.1);">
+        <div class="mono" style="font-size: 11px; opacity: 0.4; margin-bottom: 20px;">03</div>
+        <h3 class="display" style="font-size: 32px; margin-bottom: 16px; font-weight: 400;">Calm under volume</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: rgba(26,26,26,0.65);">Many moving parts, no dropped balls. I'm built for the messiness of a growing business.</p>
+      </div>
+      <div style="padding: 48px 40px; border-top: 1px solid rgba(26,26,26,0.1); border-bottom: 1px solid rgba(26,26,26,0.1);">
+        <div class="mono" style="font-size: 11px; opacity: 0.4; margin-bottom: 20px;">04</div>
+        <h3 class="display" style="font-size: 32px; margin-bottom: 16px; font-weight: 400;">Discreet and trusted</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: rgba(26,26,26,0.65);">Your inbox, your numbers, your conversations. Handled with the seriousness they deserve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hairline"></div>
+
+<!-- SERVICES -->
+<section id="services" style="padding: 160px 0;">
+  <div class="container">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; margin-bottom: 100px;">
+      <div>
+        <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(03) — SERVICES</span>
+      </div>
+      <div>
+        <h2 class="display section-h" style="margin-bottom: 32px;">What I take<br><em class="accent">off your plate.</em></h2>
+        <p style="font-size: 18px; line-height: 1.5; color: rgba(26,26,26,0.6); max-width: 540px;">
+          Engagements are tailored — most clients start in one or two areas and expand once they see what 'handled' actually looks like.
+        </p>
+      </div>
+    </div>
+    <div id="service-list"></div>
+    <div style="margin-top: 64px; display: flex; justify-content: flex-end;">
+      <a href="#contact" class="cta-btn">
+        Tell me what's broken
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="hairline"></div>
+
+<!-- OUTCOMES -->
+<section style="padding: 160px 0;">
+  <div class="container">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; margin-bottom: 80px;">
+      <div>
+        <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(04) — THE OUTCOME</span>
+      </div>
+      <div>
+        <h2 class="display section-h">What changes<br><em class="accent">within a month.</em></h2>
+      </div>
+    </div>
+    <div class="grid-3" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;" id="outcome-grid"></div>
+  </div>
+</section>
+
+<div class="hairline"></div>
+
+<!-- TESTIMONIALS -->
+<section id="proof" style="padding: 160px 0;">
+  <div class="container">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; margin-bottom: 100px;">
+      <div>
+        <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(05) — IN THEIR WORDS</span>
+      </div>
+      <div>
+        <h2 class="display section-h">Quietly making<br><em class="accent">founders look good.</em></h2>
+      </div>
+    </div>
+
+    <!-- Featured -->
+    <div class="featured-quote-grid" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; padding: 72px 56px; background: #1a1a1a; color: #f4f1ec; border-radius: 4px; margin-bottom: 32px;">
+      <div>
+        <span class="mono" style="font-size: 11px; opacity: 0.5; letter-spacing: 0.15em;">FEATURED</span>
+        <div class="display" style="font-size: 96px; color: #5c6b5a; line-height: 0.5; margin-top: 32px;">"</div>
+      </div>
+      <div>
+        <p class="display" style="font-size: clamp(24px, 3vw, 36px); font-weight: 300; line-height: 1.25; margin-bottom: 40px; color: #f4f1ec;">
+          I've already gotten some really amazing clients thanks to you, and I'm helping change their lives. I couldn't do this without you.
+        </p>
+        <div style="padding-top: 32px; border-top: 1px solid rgba(244,241,236,0.15);">
+          <div style="font-size: 14px; font-weight: 500;">Coaching client</div>
+          <div class="mono" style="font-size: 11px; opacity: 0.5; margin-top: 4px;">Founder, Online Coaching</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;" id="testimonial-grid"></div>
+  </div>
+</section>
+
+<div class="hairline"></div>
+
+<!-- FAQ -->
+<section id="faq" style="padding: 160px 0;">
+  <div class="container">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px;">
+      <div>
+        <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(06) — QUESTIONS</span>
+      </div>
+      <div>
+        <h2 class="display section-h" style="margin-bottom: 64px;">Things founders<br><em class="accent">usually ask.</em></h2>
+        <div id="faq-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" style="padding: 180px 0; background: linear-gradient(180deg, #f4f1ec 0%, #e8e3da 100%); position: relative; overflow: hidden;">
+  <div style="position: absolute; top: 50%; left: 50%; width: 800px; height: 800px; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(92,107,90,0.1) 0%, transparent 60%); pointer-events: none;"></div>
+  <div class="container" style="position: relative; text-align: center;">
+    <span class="mono" style="font-size: 12px; opacity: 0.5; letter-spacing: 0.15em;">(07) — LET'S TALK</span>
+    <h2 class="display" style="font-size: clamp(56px, 9vw, 140px); margin: 32px 0 48px;">
+      Ready for someone<br>
+      <em class="accent">who handles it?</em>
+    </h2>
+    <p style="font-size: 20px; line-height: 1.5; color: rgba(26,26,26,0.7); max-width: 580px; margin: 0 auto 48px;">
+      Twenty minutes. No pitch. We'll figure out where you're losing hours, where you're losing money, and whether I'm the right person to fix it.
+    </p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="mailto:hello@jiansandoval.com" class="cta-btn" style="padding: 20px 32px; font-size: 15px;">
+        Book a discovery call
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
+      <a href="mailto:hello@jiansandoval.com" class="ghost-btn" style="padding: 20px 32px; font-size: 15px;">Send me an email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding: 80px 0 40px; background: #1a1a1a; color: #f4f1ec;">
+  <div class="container">
+    <div class="footer-grid" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px;">
+      <div>
+        <div class="display" style="font-size: 28px; margin-bottom: 20px;">Jian Sandoval</div>
+        <p style="font-size: 15px; line-height: 1.6; color: rgba(244,241,236,0.6); max-width: 360px;">
+          Executive assistant and operations partner for founders, coaches, and creators who'd rather build than babysit their backend.
+        </p>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 11px; opacity: 0.5; margin-bottom: 20px; letter-spacing: 0.15em;">NAVIGATE</div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="#services" style="font-size: 13px; opacity: 0.8;">Services</a>
+          <a href="#approach" style="font-size: 13px; opacity: 0.8;">Approach</a>
+          <a href="#proof" style="font-size: 13px; opacity: 0.8;">Proof</a>
+          <a href="#faq" style="font-size: 13px; opacity: 0.8;">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 11px; opacity: 0.5; margin-bottom: 20px; letter-spacing: 0.15em;">ELSEWHERE</div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="#" style="font-size: 13px; opacity: 0.8;">LinkedIn</a>
+          <a href="#" style="font-size: 13px; opacity: 0.8;">Instagram</a>
+          <a href="mailto:hello@jiansandoval.com" style="font-size: 13px; opacity: 0.8;">Email</a>
+        </div>
+      </div>
+      <div>
+        <div class="mono" style="font-size: 11px; opacity: 0.5; margin-bottom: 20px; letter-spacing: 0.15em;">BASED</div>
+        <div style="font-size: 14px; color: rgba(244,241,236,0.7); line-height: 1.6;">
+          Manila, PH<br>Working with founders<br>in US · UK · AU
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(244,241,236,0.1); flex-wrap: wrap; gap: 16px;">
+      <span class="mono" style="font-size: 11px; opacity: 0.5;">© 2026 JIAN SANDOVAL · ALL RIGHTS RESERVED</span>
+      <span class="mono" style="font-size: 11px; opacity: 0.5;">CRAFTED WITH INTENT</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Time
+  function updateTime() {
+    const now = new Date();
+    const opts = { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false };
+    document.getElementById('time').textContent = new Intl.DateTimeFormat('en-GB', opts).format(now);
+  }
+  updateTime();
+  setInterval(updateTime, 30000);
+
+  // Logo marquee
+  const logos = [
+    { src: 'logos/modern-stoic.png', name: 'The Modern Stoic' },
+    { src: 'logos/wildlife-hub.png', name: 'Australian Wildlife Hub' },
+    { src: 'logos/liz-benny.png', name: 'Liz Benny / KAPOW' },
+    { src: 'logos/peak-9.png', name: 'Peak 9' },
+    { src: 'logos/wow-tax.png', name: 'WOW Tax & Advisory' },
+    { src: 'logos/r3-coaches.png', name: 'R3 Coaches' },
+    { src: 'logos/family-retreats.png', name: 'Family Retreats UK' },
+    { src: 'logos/speaker.png', name: 'Speaker Orthodontics' },
+    { src: 'logos/pilot-light.png', name: 'Pilot Light Coaching' },
+    { src: 'logos/my-time-now.png', name: "It's My Time Now" },
+    { src: 'logos/ann-maree.png', name: 'Ann-Maree Carrazza' },
+    { src: 'logos/clueo.png', name: 'Cluéo' },
+    { src: 'logos/courses-for-you.png', name: 'Courses For You' },
+  ];
+  const logoMarquee = document.getElementById('logo-marquee');
+  logos.concat(logos).forEach(l => {
+    const img = document.createElement('img');
+    img.src = l.src; img.alt = l.name; img.title = l.name;
+    logoMarquee.appendChild(img);
+  });
+
+  // Service ticker
+  const tickerItems = ['EXECUTIVE SUPPORT', 'OPERATIONS CLEANUP', 'SYSTEMS & SOPs', 'TEAM COORDINATION', 'INBOX & CALENDAR', 'PODCAST & CONTENT OPS', 'CRM & LEAD MGMT', 'PROJECT MANAGEMENT'];
+  const ticker = document.getElementById('service-ticker');
+  for (let i = 0; i < 2; i++) {
+    tickerItems.forEach(item => {
+      const s1 = document.createElement('span'); s1.textContent = item; ticker.appendChild(s1);
+      const s2 = document.createElement('span'); s2.textContent = '·'; ticker.appendChild(s2);
+    });
+  }
+
+  // Services
+  const services = [
+    { n: '01', title: 'Executive Support', desc: 'Calendar, inbox, travel, prep docs, follow-ups. The day-to-day machinery of your role, handled before you ask.' },
+    { n: '02', title: 'Operations & Systems', desc: 'SOPs, workflow design, backend cleanup, project management. Turn the chaos into something you can actually scale.' },
+    { n: '03', title: 'Team Coordination', desc: "Point of contact for your team, contractors, and clients. Communication doesn't break when you step away." },
+    { n: '04', title: 'Content & Podcast Ops', desc: 'Scheduling, repurposing, episode management, publishing flows. Your content shows up consistently — without your involvement.' },
+    { n: '05', title: 'CRM & Lead Management', desc: "Pipeline hygiene, lead tracking, follow-up sequences, customer support. No prospect goes cold on my watch." },
+    { n: '06', title: 'Research & Special Projects', desc: 'Vendor sourcing, competitive research, launch logistics, anything that needs a sharp brain and zero hand-holding.' },
+  ];
+  const serviceList = document.getElementById('service-list');
+  services.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'service-row';
+    row.style.cssText = `display: flex; align-items: center; padding: 44px 0; border-top: 1px solid rgba(26,26,26,0.1); ${i === services.length - 1 ? 'border-bottom: 1px solid rgba(26,26,26,0.1);' : ''} gap: 40px;`;
+    row.innerHTML = `
+      <span class="mono" style="font-size: 12px; opacity: 0.4; width: 40px;">${s.n}</span>
+      <h3 class="display" style="font-size: 36px; font-weight: 400; flex: 0 0 320px;">${s.title}</h3>
+      <p class="service-desc" style="font-size: 16px; line-height: 1.55; color: rgba(26,26,26,0.65); flex: 1; max-width: 520px;">${s.desc}</p>
+      <svg class="service-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+    `;
+    serviceList.appendChild(row);
+  });
+
+  // Outcomes
+  const outcomes = [
+    { b: 'Your inbox stops being a battlefield.', d: 'Filtered, sorted, replied to where appropriate. You see what matters — nothing else.' },
+    { b: 'Your calendar stops fighting itself.', d: 'Buffers, focus blocks, prep time. Days that actually look like the days you want.' },
+    { b: 'Your team stops waiting on you.', d: "Decisions get unblocked, updates get circulated, projects keep moving when you're heads-down." },
+    { b: 'Your backend stops being a guess.', d: 'Documented systems, clear processes, a single source of truth your future hires can plug into.' },
+    { b: 'Your follow-ups stop slipping.', d: 'Leads get nurtured. Clients get checked in on. Nothing valuable disappears into a thread.' },
+    { b: 'Your weekends stop being catch-up.', d: "Friday at 5pm actually means something again. The business runs without you holding it together." },
+  ];
+  const outcomeGrid = document.getElementById('outcome-grid');
+  outcomes.forEach((o, i) => {
+    const card = document.createElement('div');
+    card.style.cssText = 'padding: 36px; background: rgba(26,26,26,0.025); border: 1px solid rgba(26,26,26,0.08); border-radius: 4px;';
+    card.innerHTML = `
+      <div class="mono" style="font-size: 11px; opacity: 0.4; margin-bottom: 24px;">/ ${String(i + 1).padStart(2, '0')}</div>
+      <h3 class="display" style="font-size: 24px; font-weight: 400; margin-bottom: 16px; line-height: 1.15;">${o.b}</h3>
+      <p style="font-size: 15px; line-height: 1.55; color: rgba(26,26,26,0.6);">${o.d}</p>
+    `;
+    outcomeGrid.appendChild(card);
+  });
+
+  // Testimonials
+  const testimonials = [
+    { quote: 'That looks amazing — even better than what I had in mind.', name: 'John S.', role: 'Founder' },
+    { quote: 'Thank you for your consistency. Thank you for your growth mindset. Thank you for your commitment.', name: 'Liz B.', role: 'Founder, KAPOW' },
+    { quote: 'We always appreciate your thoroughness, Jian.', name: 'Long-term client', role: 'Founder' },
+    { quote: 'Account engagement is up, and we\'re seeing organic follower growth.', name: 'Hayley', role: 'Brand Owner' },
+    { quote: 'Thank you for your great and hard work — you play a great role on the team.', name: 'Coach Nelson', role: 'Coach, R3 Coaches' },
+  ];
+  const tGrid = document.getElementById('testimonial-grid');
+  testimonials.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.style.cssText = `padding: 40px; border: 1px solid rgba(26,26,26,0.1); border-radius: 4px; ${i % 2 === 0 ? 'background: rgba(92,107,90,0.04);' : ''}`;
+    card.innerHTML = `
+      <div class="display" style="font-size: 48px; color: #5c6b5a; line-height: 0.5; margin-bottom: 24px;">"</div>
+      <p style="font-size: 17px; line-height: 1.55; color: rgba(26,26,26,0.85); margin-bottom: 32px; font-style: italic;">${t.quote}</p>
+      <div style="padding-top: 24px; border-top: 1px solid rgba(26,26,26,0.1);">
+        <div style="font-size: 14px; font-weight: 500;">${t.name}</div>
+        <div class="mono" style="font-size: 11px; opacity: 0.5; margin-top: 4px;">${t.role}</div>
+      </div>
+    `;
+    tGrid.appendChild(card);
+  });
+
+  // FAQ
+  const faqs = [
+    { q: 'How is this different from hiring a regular VA?', a: "Most VAs wait for tasks. I look for what's slipping, what's missing, and what should be running better — then I fix it. You're not hiring help; you're hiring an operator who thinks like a partner." },
+    { q: 'What does a typical engagement look like?', a: "We start with a discovery call to understand the business, the bottlenecks, and what 'handled' looks like for you. From there we scope the engagement — usually a retainer based on weekly hours — and I integrate into your tools, your team, and your workflows within the first two weeks." },
+    { q: 'Do you work with my existing team and tools?', a: "Yes. I plug into whatever stack you're already running — Notion, ClickUp, Asana, Slack, Google Workspace, HubSpot, Kajabi, you name it. I'm tool-agnostic and team-friendly." },
+    { q: 'What kind of founders do you work best with?', a: "Founders, coaches, consultants, agency owners, and creators who are growing fast and feel the friction of doing it alone. If you're past the 'maybe I need help' stage and into 'I need this handled,' we'll work well together." },
+    { q: 'What are your hours and availability?', a: "I work in overlap with most US, UK, and AU time zones. Specific hours are scoped in the engagement, but I'm responsive, dependable, and rarely need to be chased." },
+    { q: 'How do we get started?', a: "Book a discovery call. Twenty minutes, no pitch. We'll figure out if this is the right fit — and if it is, you'll have a clear next step before the call ends." },
+  ];
+  const faqList = document.getElementById('faq-list');
+  faqs.forEach((f, i) => {
+    const item = document.createElement('div');
+    item.className = 'faq-item' + (i === 0 ? ' open' : '');
+    item.innerHTML = `
+      <button class="faq-btn">
+        <span>${f.q}</span>
+        <svg class="faq-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line class="faq-h" x1="5" y1="12" x2="19" y2="12"/>
+          <line class="faq-v" x1="12" y1="5" x2="12" y2="19"/>
+        </svg>
+      </button>
+      <div class="faq-answer"><p>${f.a}</p></div>
+    `;
+    faqList.appendChild(item);
+    const btn = item.querySelector('.faq-btn');
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Hide vertical line of plus icon when open
+  const style = document.createElement('style');
+  style.textContent = '.faq-item.open .faq-v { display: none; }';
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>
